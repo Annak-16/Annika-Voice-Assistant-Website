@@ -1,0 +1,7 @@
+{
+  "name": "Ella: Annika's Voice Assistant",
+  "description": "A futuristic voice assistant for Annika Kamath, powered by Gemini Live API.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
