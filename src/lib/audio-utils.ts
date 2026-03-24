@@ -34,7 +34,9 @@ export class AudioProcessor {
     this.stream?.getTracks().forEach(track => track.stop());
     this.processor?.disconnect();
     this.source?.disconnect();
-    this.audioContext?.close();
+    if (this.audioContext?.state !== 'closed') {
+      this.audioContext?.close();
+    }
   }
 
   private floatTo16BitPCM(float32Array: Float32Array): Int16Array {
@@ -92,7 +94,9 @@ export class AudioPlayer {
   }
 
   stop() {
-    this.audioContext?.close();
+    if (this.audioContext?.state !== 'closed') {
+      this.audioContext?.close();
+    }
     this.audioContext = new AudioContext({ sampleRate: 24000 });
     this.nextStartTime = 0;
   }
